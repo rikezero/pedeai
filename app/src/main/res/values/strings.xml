@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Pedeaí</string>
+    <string name="action_fazer_venda">Fazer uma venda</string>
+    <string name="label_total_vendas">Total de vendas: %1$s</string>
+</resources>
