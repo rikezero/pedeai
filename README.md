@@ -1,27 +1,34 @@
 # Pedeaí
 
-App Android de registro de vendas. Permite criar pedidos com múltiplos itens (descrição, quantidade, valor unitário), calcula o valor total de cada item e do pedido, e mantém histórico de todos os pedidos registrados.
+Android sales order app. Lets users register orders with multiple items (product, quantity, unit price), calculates each item's total and the order's grand total, and keeps a history of all registered orders.
 
 ## Stack
 
 - Kotlin
 - Jetpack Compose
-- Room (persistência local)
+- Room (local persistence)
 - Coroutines
-- Arquitetura MVVM
+- Koin (dependency injection)
+- Clean Architecture (domain / data / presentation) + MVVM
 
-## Requisitos
+## Requirements
 
-- Android Studio Koala ou superior
+- Android Studio Koala or newer
 - JDK 17
 - Android SDK 34
 
-## Como rodar
+## Running the app
 
-Abra o projeto no Android Studio e execute `app` em um emulador ou dispositivo (minSdk 24).
+Open the project in Android Studio and run `app` on an emulator or device (minSdk 24).
 
-Via linha de comando:
+From the command line:
 
 ```
 ./gradlew assembleDebug
+```
+
+## Running tests
+
+```
+./gradlew testDebugUnitTest
 ```

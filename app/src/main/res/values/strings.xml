@@ -1,5 +1,24 @@
 <resources>
     <string name="app_name">Pedeaí</string>
-    <string name="action_fazer_venda">Fazer uma venda</string>
-    <string name="label_total_vendas">Total de vendas: %1$s</string>
+    <string name="action_new_sale">Fazer uma venda</string>
+    <string name="action_view_orders">Ver pedidos</string>
+    <string name="label_total_sales">Total de vendas: %1$s</string>
+    <string name="label_customer">Cliente</string>
+    <string name="label_product">Produto</string>
+    <string name="label_product_name">Nome do produto</string>
+    <string name="label_quantity">Quantidade</string>
+    <string name="label_unit_price">Valor unitário</string>
+    <string name="label_item_total">Valor total do item: %1$s</string>
+    <string name="action_add_item">Incluir</string>
+    <string name="label_no_items">Nenhum item incluído</string>
+    <string name="label_total_quantity">Qtd. total de itens: %1$d</string>
+    <string name="label_order_total">Valor total do pedido: %1$s</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+    <string name="label_no_orders">Nenhum pedido registrado</string>
+    <string name="label_order_header">Pedido #%1$d — %2$s</string>
+    <string name="table_header_name">Nome</string>
+    <string name="table_header_quantity">Qtd</string>
+    <string name="table_header_unit_price">Unit.</string>
+    <string name="table_header_total">Total</string>
 </resources>

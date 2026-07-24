@@ -1,4 +1,4 @@
-package com.rikezero.pedeai.ui.theme
+package com.rikezero.pedeai.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 

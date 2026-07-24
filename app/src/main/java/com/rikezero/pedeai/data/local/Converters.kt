@@ -1,0 +1,12 @@
+package com.rikezero.pedeai.data.local
+
+import androidx.room.TypeConverter
+import java.math.BigDecimal
+
+class Converters {
+    @TypeConverter
+    fun fromBigDecimal(value: BigDecimal): String = value.toPlainString()
+
+    @TypeConverter
+    fun toBigDecimal(value: String): BigDecimal = BigDecimal(value)
+}

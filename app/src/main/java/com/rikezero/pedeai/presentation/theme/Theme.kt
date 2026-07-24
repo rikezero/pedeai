@@ -1,4 +1,4 @@
-package com.rikezero.pedeai.ui.theme
+package com.rikezero.pedeai.presentation.theme
 
 import android.app.Activity
 import android.os.Build
