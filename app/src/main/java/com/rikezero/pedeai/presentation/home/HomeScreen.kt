@@ -37,13 +37,6 @@ import com.rikezero.pedeai.presentation.theme.ThemeViewModel
 import com.rikezero.pedeai.presentation.theme.moneyTextStyle
 import org.koin.androidx.compose.koinViewModel
 
-object HomeScreenTestTags {
-    const val NEW_SALE_BUTTON = "home_new_sale_button"
-    const val VIEW_ORDERS_BUTTON = "home_view_orders_button"
-    const val TOTAL_SALES_VALUE = "home_total_sales_value"
-    const val ORDER_COUNT_LABEL = "home_order_count_label"
-}
-
 @Composable
 fun HomeScreen(
     onNewSale: () -> Unit,

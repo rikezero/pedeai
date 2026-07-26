@@ -48,12 +48,6 @@ import com.rikezero.pedeai.presentation.theme.moneyTextStyle
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-object OrderDetailScreenTestTags {
-    const val RECEIPT_CARD = "order_detail_receipt_card"
-    const val NOT_FOUND = "order_detail_not_found"
-    const val TOTAL_VALUE = "order_detail_total_value"
-}
-
 @Composable
 fun OrderDetailScreen(
     orderId: Long,
