@@ -15,19 +15,28 @@ import java.math.BigDecimal
 data class ItemFormState(
     val productName: String = "",
     val quantity: String = "",
-    val unitPrice: String = ""
+    val unitPriceDigits: String = ""
 ) {
     private val validQuantity: Int?
-        get() = quantity.toIntOrNull()?.takeIf { it > 0 }
+        get() = ItemFormRules.parseQuantity(quantity)
 
     private val validUnitPrice: BigDecimal?
-        get() = unitPrice.replace(",", ".").toBigDecimalOrNull()?.takeIf { it > BigDecimal.ZERO }
+        get() = ItemFormRules.validUnitPrice(unitPriceDigits)
+
+    val unitPriceAmount: BigDecimal
+        get() = ItemFormRules.centsToAmount(unitPriceDigits)
 
     val itemTotalPrice: BigDecimal
         get() = (validUnitPrice ?: BigDecimal.ZERO).multiply(BigDecimal(validQuantity ?: 0))
 
     val canAddItem: Boolean
         get() = productName.isNotBlank() && validQuantity != null && validUnitPrice != null
+
+    val quantityIsInvalid: Boolean
+        get() = quantity.isNotEmpty() && validQuantity == null
+
+    val unitPriceIsInvalid: Boolean
+        get() = unitPriceDigits.isNotEmpty() && validUnitPrice == null
 
     fun toOrderItem(): OrderItem? {
         val quantityValue = validQuantity ?: return null
@@ -68,12 +77,14 @@ class NewOrderViewModel(
         _uiState.update { it.copy(itemForm = it.itemForm.copy(productName = value)) }
     }
 
-    fun onQuantityChange(value: String) {
-        _uiState.update { it.copy(itemForm = it.itemForm.copy(quantity = value)) }
+    fun onQuantityChange(rawInput: String) {
+        val digits = ItemFormRules.extractDigits(rawInput)
+        _uiState.update { it.copy(itemForm = it.itemForm.copy(quantity = digits)) }
     }
 
-    fun onUnitPriceChange(value: String) {
-        _uiState.update { it.copy(itemForm = it.itemForm.copy(unitPrice = value)) }
+    fun onUnitPriceChange(rawInput: String) {
+        val digits = ItemFormRules.extractDigits(rawInput)
+        _uiState.update { it.copy(itemForm = it.itemForm.copy(unitPriceDigits = digits)) }
     }
 
     fun addItem() {

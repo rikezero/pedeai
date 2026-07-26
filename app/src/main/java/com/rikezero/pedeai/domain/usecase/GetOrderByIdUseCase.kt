@@ -1,13 +1,13 @@
 package com.rikezero.pedeai.domain.usecase
 
+import com.rikezero.pedeai.domain.model.Order
 import com.rikezero.pedeai.domain.repository.OrderRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.math.BigDecimal
 
-class GetTotalSalesUseCase(
+class GetOrderByIdUseCase(
     private val repository: OrderRepository
 ) {
-    operator fun invoke(): Flow<BigDecimal> = repository.observeOrders()
-        .map { orders -> orders.fold(BigDecimal.ZERO) { acc, order -> acc + order.totalPrice } }
+    operator fun invoke(orderId: Long): Flow<Order?> =
+        repository.observeOrders().map { orders -> orders.firstOrNull { it.id == orderId } }
 }

@@ -32,3 +32,9 @@ From the command line:
 ```
 ./gradlew testDebugUnitTest
 ```
+
+## Design decisions
+
+- **Order number is not shown while creating an order.** It is a Room `autoGenerate` primary key, assigned only after the row is inserted, so it cannot be displayed before the user taps Save. It does appear afterwards, in the orders list.
+- **Products are free text, not a catalog.** Nothing in the spec or the provided wireframes asks for a predefined product list; each item description is typed by the user at order time, like a line on a standalone invoice.
+- **No remote API.** The spec provided wireframes only, no backend contract. `OrderRepository` is an interface so a network-backed implementation could replace the current Room-only one later without touching the ViewModels or screens.

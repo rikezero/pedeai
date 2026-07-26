@@ -1,8 +1,21 @@
 <resources>
     <string name="app_name">Pedeaí</string>
+    <string name="screen_title_home">Pedeaí</string>
+    <string name="screen_title_new_order">Fazer uma venda</string>
+    <string name="screen_title_orders">Pedidos</string>
+    <string name="screen_title_order_detail">Pedido #%1$d</string>
+    <string name="label_order_not_found">Pedido não encontrado</string>
+    <string name="label_receipt_items">Itens</string>
+    <string name="label_receipt_item_breakdown">%1$d × %2$s</string>
+    <string name="label_receipt_total">Total do pedido</string>
+    <string name="action_navigate_back">Voltar</string>
+    <string name="action_toggle_theme">Alternar tema</string>
+    <string name="error_quantity_invalid">A quantidade deve ser maior que zero</string>
+    <string name="error_unit_price_invalid">Informe um valor maior que zero</string>
     <string name="action_new_sale">Fazer uma venda</string>
     <string name="action_view_orders">Ver pedidos</string>
-    <string name="label_total_sales">Total de vendas: %1$s</string>
+    <string name="label_total_sales_caption">Total de vendas</string>
+    <string name="label_order_count">%1$d pedidos</string>
     <string name="label_customer">Cliente</string>
     <string name="label_product">Produto</string>
     <string name="label_product_name">Nome do produto</string>
@@ -15,8 +28,10 @@
     <string name="label_order_total">Valor total do pedido: %1$s</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_save">Salvar</string>
-    <string name="label_no_orders">Nenhum pedido registrado</string>
-    <string name="label_order_header">Pedido #%1$d — %2$s</string>
+    <string name="label_no_orders">Nenhum pedido ainda</string>
+    <string name="label_no_orders_hint">As vendas que você registrar vão aparecer aqui.</string>
+    <string name="label_no_items_hint">Preencha os campos acima e toque em Incluir.</string>
+    <string name="label_order_not_found_hint">Ele pode ter sido removido ou o link está incorreto.</string>
     <string name="table_header_name">Nome</string>
     <string name="table_header_quantity">Qtd</string>
     <string name="table_header_unit_price">Unit.</string>
