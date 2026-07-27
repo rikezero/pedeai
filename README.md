@@ -33,6 +33,34 @@ From the command line:
 ./gradlew testDebugUnitTest
 ```
 
+Instrumented UI tests (require an emulator or device):
+
+```
+./gradlew connectedDebugAndroidTest
+```
+
+## Coverage
+
+```
+./gradlew jacocoTestReport
+```
+
+The HTML report lands in `app/build/reports/jacoco/jacocoTestReport/html/index.html`.
+Android entry points (Activity/Application), generated code, Room declarations, Koin
+wiring, DataStore preferences and the Compose UI layer are excluded — those are covered
+by the instrumented tests instead of by line coverage.
+
+A coverage floor of 80% for both lines and branches is enforced and runs as part of
+`./gradlew check`:
+
+```
+./gradlew jacocoCoverageVerification
+```
+
+Current figures are 97% line and 92% branch coverage across 70 unit tests, so the
+threshold leaves deliberate headroom: routine refactors won't break the build, but a
+real regression in tested logic will.
+
 ## Design decisions
 
 - **Order number is not shown while creating an order.** It is a Room `autoGenerate` primary key, assigned only after the row is inserted, so it cannot be displayed before the user taps Save. It does appear afterwards, in the orders list.

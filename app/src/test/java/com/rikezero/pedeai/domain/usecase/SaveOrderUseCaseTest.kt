@@ -2,26 +2,12 @@ package com.rikezero.pedeai.domain.usecase
 
 import com.rikezero.pedeai.domain.model.Order
 import com.rikezero.pedeai.domain.model.OrderItem
-import com.rikezero.pedeai.domain.repository.OrderRepository
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.rikezero.pedeai.testing.FakeOrderRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.math.BigDecimal
-
-private class FakeOrderRepository : OrderRepository {
-    val savedOrders = mutableListOf<Order>()
-    private val ordersFlow = MutableStateFlow<List<Order>>(emptyList())
-
-    override fun observeOrders(): Flow<List<Order>> = ordersFlow
-
-    override suspend fun saveOrder(order: Order) {
-        savedOrders += order
-        ordersFlow.value = savedOrders.toList()
-    }
-}
 
 class SaveOrderUseCaseTest {
 

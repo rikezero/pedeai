@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.kapt)
+    jacoco
 }
 
 android {
@@ -74,10 +75,106 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+// Classes whose logic cannot be exercised by local unit tests: Android entry points,
+// generated code, DI wiring and Compose UI (covered by instrumented tests instead).
+private val coverageExclusions = listOf(
+    // Android framework entry points
+    "**/MainActivity*",
+    "**/PedeAiApplication*",
+    // build-time generated code
+    "**/R.class",
+    "**/R$*.class",
+    "**/BuildConfig.*",
+    "**/Manifest*.*",
+    "**/*_Impl*",
+    "**/ComposableSingletons*",
+    // Koin module declarations — pure wiring, no branching logic
+    "**/di/**",
+    // Compose UI layer (screens, navigation, shared composables, theme definitions)
+    "**/*ScreenKt*",
+    "**/*TestTags*",
+    "**/PedeAiNavHostKt*",
+    "**/PedeAiTopBarKt*",
+    "**/EmptyStateKt*",
+    "**/OrderCardStackKt*",
+    "**/theme/ColorKt*",
+    "**/theme/ThemeKt*",
+    "**/theme/TypeKt*",
+    "**/theme/ShapeKt*",
+    // Room declarations: entities, database and DAO contracts hold no hand-written logic
+    "**/data/local/entity/**",
+    "**/data/local/database/**",
+    "**/data/local/dao/**",
+    // DataStore-backed preferences need a real Context — covered by instrumented tests
+    "**/ThemePreferences*",
+    "**/theme/ThemeViewModel*"
+)
+
+private fun Project.coveredClasses() = fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/debug")) {
+    exclude(coverageExclusions)
+}
+
+private fun Project.unitTestExecutionData() = fileTree(layout.buildDirectory) {
+    include("jacoco/testDebugUnitTest.exec")
+}
+
+tasks.register<JacocoReport>("jacocoTestReport") {
+    dependsOn("testDebugUnitTest")
+    group = "verification"
+    description = "Generates a coverage report for local unit tests on the debug variant."
+
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+    }
+
+    classDirectories.setFrom(coveredClasses())
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(unitTestExecutionData())
+}
+
+// Coverage floor. Current numbers sit well above these thresholds (see README);
+// the gap is deliberate headroom so refactors don't fail the build over noise,
+// while a real drop in tested logic still does.
+tasks.register<JacocoCoverageVerification>("jacocoCoverageVerification") {
+    dependsOn("jacocoTestReport")
+    group = "verification"
+    description = "Fails the build when unit test coverage drops below the agreed minimum."
+
+    classDirectories.setFrom(coveredClasses())
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(unitTestExecutionData())
+
+    violationRules {
+        rule {
+            element = "BUNDLE"
+            limit {
+                counter = "LINE"
+                value = "COVEREDRATIO"
+                minimum = "0.80".toBigDecimal()
+            }
+            limit {
+                counter = "BRANCH"
+                value = "COVEREDRATIO"
+                minimum = "0.80".toBigDecimal()
+            }
+        }
+    }
+}
+
+tasks.named("check") {
+    dependsOn("jacocoCoverageVerification")
 }
